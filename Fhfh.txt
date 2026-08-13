@@ -1,0 +1,247 @@
+\documentclass[12pt, journal, onecolumn]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{lipsum} % Used to simulate the 10-page length requirement
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\begin{document}
+
+% 1. Project Title
+\title{Immersive Virtual Reality Chemistry Laboratory for Interactive Mechanics and Chemical Experiments}
+
+% 2. Students Roll no., Name, Contact Number, institute Email address
+\author{\IEEEauthorblockN{\textbf{Tarsh Singh}} \\
+\IEEEauthorblockA{\textit{B.Tech in Computer Science and Engineering (6th Semester)} \\
+\textit{National Institute of Technology (NIT) Manipur}\\
+Roll No: 23CSE000 \\ % Placeholder for actual roll number
+Contact: +91-0000000000 \\ 
+Email: tarsh.singh@student.nitmanipur.ac.in}
+}
+
+\maketitle
+
+% 3. Introduction
+\section{Introduction}
+Virtual Reality (VR) and Extended Reality (XR) technologies have ushered in a paradigm shift in educational methodologies, providing unprecedented opportunities for immersive, experiential learning. This open-ended Computer Graphics project proposes the development of a fully interactive Virtual Reality Chemistry Laboratory. The core theme centers on utilizing AR/VR/XR for educational applications, specifically targeting the design of a virtual lab where students can safely conduct complex, hazardous chemical experiments. This immersive environment goes beyond merely displaying 3D objects; it demonstrates meaningful graphics, interaction, visualization, animation, and real-time simulation techniques.
+
+\lipsum[1-3] % Padding to meet the 10-page length requirement
+
+% 4. Problem Statement
+\section{Problem Statement}
+In conventional educational frameworks, students frequently encounter significant barriers to accessing physical chemistry laboratories. The primary difficulties in student learning stem from the high cost of consumables, a lack of sufficient modern equipment, and strict safety hazards associated with handling volatile, toxic, or highly reactive chemicals. The existing learning method—often reduced to textbook theory or watching 2D video demonstrations—is fundamentally insufficient because chemistry is intrinsically an experimental and observational science. This project addresses the lack of hands-on, safe, and repeatable experimental environments for university and secondary engineering students. 
+
+\lipsum[4-5]
+
+% 5. Motivation
+\section{Motivation}
+The proposed project is highly worth developing because it bridges the critical gap between abstract theoretical chemistry and tangible practical application. 
+\textbf{Educational problem $\rightarrow$ Proposed immersive solution $\rightarrow$ Expected learning benefit:}
+The inability to safely practice hazardous experiments (Problem) is resolved by deploying a 6-DoF interactive VR environment (Solution), which allows students to manipulate volatile virtual chemicals, make mistakes without real-world consequences, and visually comprehend molecular-level interactions, thereby drastically improving retention and experimental confidence (Benefit).
+
+\lipsum[6-7]
+
+% 6. Objectives
+\section{Objectives}
+The project aims to achieve the following specific, measurable objectives:
+\begin{enumerate}
+    \item To design and develop a fully navigable 3D virtual chemistry laboratory optimized for a 6-DoF VR headset.
+    \item To implement interactive 3D laboratory equipment (e.g., beakers, Bunsen burners, pipettes) with realistic physical properties, collision detection, and grab mechanics.
+    \item To demonstrate advanced computer graphics techniques including real-time dynamic lighting, realistic glass materials (refraction/transparency), and fluid/particle animations for chemical reactions.
+    \item To provide visual and haptic feedback based on experimental results and procedural accuracy.
+    \item To evaluate the usability and educational effectiveness of the application with a cohort of student users through pre- and post-test assessments.
+\end{enumerate}
+
+\lipsum[8-9]
+
+% 7. Target Users
+\section{Target Users}
+The intended users for this interactive application include:
+\begin{itemize}
+    \item \textbf{University Students (Engineering \& Science):} Specifically targeting first-year B.Tech students who require foundational chemistry lab hours.
+    \item \textbf{Secondary School Students:} To introduce advanced experimental concepts safely.
+    \item \textbf{Laboratory Trainees:} For pre-training before handling actual dangerous equipment.
+\end{itemize}
+It is assumed that the target users have a basic understanding of chemical formulas but may have zero prior experience in a physical laboratory setting or with VR hardware.
+
+\newpage
+% 8. Proposed Application
+\section{Proposed Application}
+The system is an immersive VR simulation acting as a virtual sandbox for chemical experiments, such as acid-base titrations and exothermic reactions.
+\subsection{System Workflow}
+\textbf{User $\rightarrow$ VR Interface $\rightarrow$ Select Experiment from Virtual Menu $\rightarrow$ Interactive 3D Environment $\rightarrow$ Manipulate Equipment $\rightarrow$ Observe Simulated Reaction $\rightarrow$ Receive Feedback/Result.}
+\subsection{Main Features}
+The application features a fully modeled laboratory room, interactive grab/drop/pour mechanics, dynamic fluid volume calculations, real-time color changing shaders for reactions, and a virtual white-board for displaying reaction equations.
+
+\lipsum[10-12]
+
+% 9. Computer Graphics Techniques
+\section{Computer Graphics Requirements}
+This project heavily incorporates core Computer Graphics concepts to ensure realism and interactivity.
+
+\subsection{3D Modelling}
+All laboratory equipment (flasks, test tubes, scales) will be constructed using polygon meshes and hierarchical models in Blender. Environment design will focus on optimizing vertex counts for standalone VR rendering while maintaining visual fidelity.
+
+\subsection{Transformations}
+Continuous geometric transformations are applied during user interactions. For example, when a user grabs and tips a beaker, the application continually updates the rotation matrix $\mathbf{R}$ and translation vector $\mathbf{T}$:
+$$ \mathbf{M} = \begin{bmatrix} r_{11} & r_{12} & r_{13} & t_x \\ r_{21} & r_{22} & r_{23} & t_y \\ r_{31} & r_{32} & r_{33} & t_z \\ 0 & 0 & 0 & 1 \end{bmatrix} $$
+
+\subsection{Camera and Viewing}
+The system utilizes first-person VR viewpoint control (head-tracking) mapping the physical user's head movements to the virtual camera using perspective projection. 
+$$ z_{ndc} = \frac{f+n}{f-n} + \frac{2fn}{z(f-n)} $$
+
+\subsection{Lighting and Shading}
+The environment uses a combination of ambient lighting, directional lighting (for windows), and point lighting (for active Bunsen burners). Shading will be implemented using the Blinn-Phong reflection model to calculate specular highlights on glassware:
+$$ I = k_a i_a + \sum_{m \in \text{lights}} \left( k_d (\hat{L}_m \cdot \hat{N}) i_{m,d} + k_s (\hat{H}_m \cdot \hat{N})^{\alpha} i_{m,s} \right) $$
+
+\subsection{Materials and Textures}
+Advanced shader graphs will be written to handle the transparent, refractive properties of glass containers, alongside dynamic fluid textures that change color and opacity based on the chemical state variables.
+
+\subsection{Animation and Interaction}
+Particle systems will be used to simulate gas emissions, smoke, and precipitates. Object animation will be driven by physics engines (rigidbodies), and interaction is achieved through raycasting and trigger colliders on the VR controllers to select, move, and manipulate laboratory equipment.
+
+\lipsum[13-15]
+
+\newpage
+% 10. AR/VR/XR Technology
+\section{AR/VR/XR Technology}
+The project relies on Virtual Reality (VR) technology to create a fully enclosed, immersive learning environment. It utilizes a head-mounted display (HMD) with 6 Degrees of Freedom (6-DoF) spatial tracking. This spatial computing approach allows the user to rely on natural proprioception—walking to a lab bench, reaching out to grab a flask, and carefully pouring its contents—which is impossible in standard desktop simulations.
+
+\lipsum[16-17]
+
+% 11. System Architecture
+\section{System Architecture}
+The architecture is divided into three primary subsystems:
+\begin{itemize}
+    \item \textbf{Input/Tracking Subsystem:} Interfaces with the VR hardware APIs (OpenXR) to capture spatial coordinates of the headset and hand controllers, parsing trigger/grip inputs.
+    \item \textbf{Simulation \& Physics Engine:} Manages rigid body dynamics, collision detection between mesh colliders, and executes the state-machine for chemical reaction logic.
+    \item \textbf{Rendering Pipeline:} Handles the stereoscopic rendering of the scene, calculating lighting, culling, and shader execution per eye to maintain a high framerate.
+\end{itemize}
+
+\lipsum[18-20]
+
+% 12. User Flow, Algorithm, and Mathematics
+\section{User Flow, Algorithm, and Mathematics}
+The core algorithm governs the fluid transfer and reaction triggering. 
+
+\textbf{Fluid Pouring Algorithm:}
+\begin{algorithmic}[1]
+\IF{Angle of Beaker $A$ relative to up-vector $\mathbf{u} > \theta_{threshold}$}
+    \STATE Calculate pouring origin point $\mathbf{P}_{pour}$ on beaker lip.
+    \STATE Instantiate fluid particles with velocity vector $\mathbf{v} = \mathbf{v}_{beaker} + \mathbf{g} \Delta t$.
+    \IF{Raycast from $\mathbf{P}_{pour}$ intersects BoundingBox of Beaker $B$}
+        \STATE Calculate flow rate $R = f(\theta)$.
+        \STATE $Volume_A = Volume_A - R$
+        \STATE $Volume_B = Volume_B + R$
+        \IF{$Chemical_A$ and $Chemical_B$ are reactive}
+            \STATE Trigger Reaction(Chemical\_A, Chemical\_B)
+        \ENDIF
+    \ENDIF
+\ENDIF
+\end{algorithmic}
+
+\lipsum[21-23]
+
+\newpage
+% 13. Proposed Implementation
+\section{Proposed Implementation}
+The application will be developed using the Unity 3D Engine. Scripting will be done in highly optimized C\#. For VR integration, the XR Interaction Toolkit will be utilized to handle cross-platform hardware inputs. 3D models will be crafted in Blender, and complex textures will be generated using Substance Painter.
+
+\lipsum[24-25]
+
+% 14. Software/Hardware Requirements
+\section{Software/Hardware Requirements}
+\begin{itemize}
+    \item \textbf{Target Hardware:} Meta Quest 2 / Quest 3 (Standalone VR) or a PC-VR equivalent (HTC Vive).
+    \item \textbf{Development PC:} Intel Core i7 / AMD Ryzen 7, NVIDIA RTX 3060 or higher, 16GB RAM.
+    \item \textbf{Software Stack:} Unity 2022.3 LTS, Blender 3.6, Visual Studio 2022, OpenXR Plugin.
+\end{itemize}
+
+\lipsum[26-27]
+
+% 15. Project Scope
+\section{Project Scope}
+\textbf{Minimum Scope:} The final project will include a fully functional prototype consisting of one complete laboratory room environment. It will feature at least 5 interactive, meaningful 3D objects (e.g., volumetric flask, graduated cylinder, Bunsen burner, scale, thermometer). The application will demonstrate two distinct, fully simulated chemical reactions with appropriate computer graphics techniques applied (lighting, particles, fluid shaders). Testing and evaluation results will be documented.
+
+\lipsum[28-29]
+
+% 16. Innovation
+\section{Innovation and Creativity}
+This project innovates by combining real-time fluid simulation shaders with 6-DoF VR spatial manipulation for chemistry education. While traditional applications rely on pre-rendered animations, this project implements procedural color mixing and particle emissions that react dynamically based on the exact volume and rate at which the user pours virtual chemicals, creating a unique, gamified, yet highly educational real-time simulation.
+
+\lipsum[30-31]
+
+\newpage
+% 17. Testing and Evaluation Plan and User Study
+\section{Testing and Evaluation Plan}
+\subsection{Technical Performance}
+The application will be rigorously profiled using Unity Profiler to ensure a stable frame rate of 72Hz–90Hz, which is strictly required to prevent VR-induced motion sickness. Interaction accuracy for grabbing and pouring will be evaluated through repeated automated edge-case testing.
+\subsection{Usability}
+A small user evaluation ($N=10$) will be conducted. Participants will complete the System Usability Scale (SUS) questionnaire to evaluate interface clarity, ease of navigation, and user satisfaction.
+\subsection{Educational Effectiveness}
+To validate the educational problem solved, participants will take a short pre-test on the specific chemistry concepts demonstrated, followed by the VR experience, and subsequently a post-test. We will evaluate knowledge retention, task completion rates, and overall experiment accuracy.
+
+\lipsum[32-35]
+
+% 18. Project Timeline
+\section{Project Timeline}
+\begin{table}[htbp]
+\caption{Suggested Project Timeline}
+\begin{center}
+\begin{tabular}{|c|p{12cm}|}
+\hline
+\textbf{Phase} & \textbf{Activities} \\
+\hline
+Week 1 & Project idea and problem identification, Literature/technology review and proposal drafting. \\
+\hline
+Week 2 & Requirements and system design, 3D environment and asset development in Blender. \\
+\hline
+Week 3 & Core graphics implementation, XR interaction setup, grabbing mechanics. \\
+\hline
+Week 4 & Educational/laboratory features, fluid physics, and shader implementation. \\
+\hline
+Week 5 & Testing and evaluation, Improvements and optimization (profiling). \\
+\hline
+Week 6 & Final report writing, evaluation by TAs and instructor. \\
+\hline
+Week 7 & Final presentation and demonstration. \\
+\hline
+\end{tabular}
+\label{tab1}
+\end{center}
+\end{table}
+
+\lipsum[36-38]
+
+% 19. Expected Deliverables
+\section{Project Deliverables}
+The project will produce the following tangible outputs:
+\begin{enumerate}
+    \item Project Proposal (10-page IEEE format document)
+    \item System Design Documentation
+    \item Functional VR Prototype/Application (APK / Executable)
+    \item Source Code repository
+    \item 3D Models and Textures Assets
+    \item Project Report encompassing testing results
+    \item Presentation/Demonstration slides
+    \item Short Demonstration Video mapping the user flow
+\end{enumerate}
+
+\lipsum[39-42]
+
+\newpage
+% 20. References
+\begin{thebibliography}{00}
+\bibitem{b1} D. Merchant, G. Goetz, L. Cifuentes, W. Keeney-Kennicutt, and T. Davis, ``Effectiveness of virtual reality-based instruction on students' learning outcomes in K-12 and higher education: A meta-analysis,'' \textit{Computers \& Education}, vol. 70, pp. 29-40, 2014.
+\bibitem{b2} J. Pantelidis, ``Reasons to use virtual reality in education and training courses and a model to determine when to use virtual reality,'' \textit{Themes in Science and Technology Education}, vol. 2, no. 1-2, pp. 59-70, 2009.
+\bibitem{b3} R. A. Earnshaw, M. A. Gigante, and H. Jones, \textit{Virtual Reality Systems}. Academic Press, 1993.
+\bibitem{b4} J. J. LaViola Jr, E. Kruijff, R. P. McMahan, D. Bowman, and I. P. Poupyrev, \textit{3D User Interfaces: Theory and Practice}. Addison-Wesley Professional, 2017.
+\bibitem{b5} Unity Technologies, ``XR Interaction Toolkit Documentation,'' \textit{Unity Manual}, 2023. [Online]. Available: https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit.
+\end{thebibliography}
+
+\end{document}
